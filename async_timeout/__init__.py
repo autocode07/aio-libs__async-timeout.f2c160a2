@@ -190,7 +190,6 @@ class Timeout:
 
     def _do_exit(self, exc_type: Type[BaseException]) -> None:
         if exc_type is asyncio.CancelledError and self._state == _State.TIMEOUT:
-            self._timeout_handler = None
             raise asyncio.TimeoutError
         # timeout is not expired
         self._state = _State.EXIT
