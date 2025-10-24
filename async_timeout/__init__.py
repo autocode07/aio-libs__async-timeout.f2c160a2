@@ -135,7 +135,8 @@ class Timeout:
 
     @property
     def deadline(self) -> Optional[float]:
-        return self._deadline
+        """TODO: Implement this function"""
+        pass
 
     def reject(self) -> None:
         """Reject scheduled timeout if any."""
