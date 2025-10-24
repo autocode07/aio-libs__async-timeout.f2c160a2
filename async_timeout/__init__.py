@@ -29,7 +29,7 @@ def timeout(delay: Optional[float]) -> "Timeout":
     """
     loop = _get_running_loop()
     if delay is not None:
-        deadline = loop.time() + delay  # type: Optional[float]
+        deadline = delay + loop.time()  # type: Optional[float]
     else:
         deadline = None
     return Timeout(deadline, loop)
