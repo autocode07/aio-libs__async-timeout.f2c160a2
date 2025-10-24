@@ -175,10 +175,10 @@ class Timeout:
         if deadline <= now:
             self._timeout_handler = None
             if self._state == _State.INIT:
-                raise asyncio.TimeoutError
-            else:
                 # state is ENTER
                 raise asyncio.CancelledError
+            else:
+                raise asyncio.TimeoutError
         self._timeout_handler = self._loop.call_at(
             deadline, self._on_timeout, self._task
         )
