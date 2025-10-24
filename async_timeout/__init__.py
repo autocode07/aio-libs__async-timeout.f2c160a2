@@ -133,10 +133,6 @@ class Timeout:
         """Is timeout expired during execution?"""
         return self._state == _State.TIMEOUT
 
-    @property
-    def deadline(self) -> Optional[float]:
-        return self._deadline
-
     def reject(self) -> None:
         """Reject scheduled timeout if any."""
         # cancel is maybe better name but
