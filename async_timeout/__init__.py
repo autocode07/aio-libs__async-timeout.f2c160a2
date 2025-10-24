@@ -97,14 +97,9 @@ class Timeout:
         else:
             self.shift_to(deadline)
 
-    def __enter__(self) -> "Timeout":
-        warnings.warn(
-            "with timeout() is deprecated, use async with timeout() instead",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        self._do_enter()
-        return self
+    def __enter__(self) -> 'Timeout':
+        """TODO: Implement this function"""
+        pass
 
     def __exit__(
         self,
