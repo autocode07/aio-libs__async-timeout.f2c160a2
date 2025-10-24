@@ -202,7 +202,6 @@ class Timeout:
         if task._fut_waiter and task._fut_waiter.cancelled():  # type: ignore[attr-defined]  # noqa: E501
             return
         task.cancel()
-        self._state = _State.TIMEOUT
 
 
 def _current_task(loop: asyncio.AbstractEventLoop) -> "Optional[asyncio.Task[Any]]":
