@@ -185,8 +185,14 @@ class Timeout:
 
     def _do_enter(self) -> None:
         if self._state != _State.INIT:
-            raise RuntimeError("invalid state {}".format(self._state.value))
+            raise RuntimeError(f"invalid state {self._state.value}")
+    
         self._state = _State.ENTER
+    
+        if self._deadline is not None:
+            now = self._loop.time()
+            if self._deadline <= now:
+                raise asyncio.TimeoutError
 
     def _do_exit(self, exc_type: Type[BaseException]) -> None:
         if exc_type is asyncio.CancelledError and self._state == _State.TIMEOUT:
