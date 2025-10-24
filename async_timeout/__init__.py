@@ -213,10 +213,4 @@ def _current_task(loop: asyncio.AbstractEventLoop) -> "Optional[asyncio.Task[Any
 
 
 def _get_running_loop() -> asyncio.AbstractEventLoop:
-    if sys.version_info >= (3, 7):
-        return asyncio.get_running_loop()
-    else:
-        loop = asyncio.get_event_loop()
-        if not loop.is_running():
-            raise RuntimeError("no running event loop")
-        return loop
+    pass
