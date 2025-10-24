@@ -150,13 +150,17 @@ class Timeout:
             self._timeout_handler.cancel()
             self._timeout_handler = None
 
-    def shift_by(self, delay: float) -> None:
+    def shift_by(self, delay: float) ->None:
         """Advance timeout on delay seconds.
 
         The delay can be negative.
         """
-        now = self._loop.time()
-        self.shift_to(now + delay)
+        if self._deadline is None:
+            # No deadline is set (timeout is disabled), nothing to shift.
+            return
+
+        new_deadline = self._deadline + delay
+        self.shift_to(new_deadline)
 
     def shift_to(self, deadline: float) -> None:
         """Advance timeout on the abdelay seconds.
